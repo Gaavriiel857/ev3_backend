@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            /* Nuevo degradado: Azul cielo a azul brillante */
+            background: linear-gradient(135deg, #1e90ff, #87ceeb); 
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .login-container {
+            max-width: 380px; /* Ancho ligeramente ajustado */
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 15px; /* Más redondeado */
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada */
+            border-top: 5px solid #1e90ff; /* Detalle de color en la parte superior */
+        }
+        .login-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: #34495e; /* Azul oscuro para el título */
+            font-size: 1.8rem;
+        }
+        /* Estilo para el botón de Ingresar */
+        .btn-primary {
+            background-color: #1e90ff; 
+            border-color: #1e90ff;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #0e78d2; 
+            border-color: #0e78d2;
+            transform: translateY(-2px); /* Pequeño efecto al pasar el ratón */
+        }
+        .form-control {
+            border-radius: 8px; /* Campos de entrada más suaves */
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2 class="login-title">🔒 Acceso al Sistema</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} mt-2" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if form.errors %}
+            <div class="alert alert-danger" role="alert">
+                Usuario o contraseña incorrectos. Por favor, inténtalo de nuevo.
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="username" class="form-label">Usuario</label>
+                <input type="text" name="username" id="username" class="form-control" placeholder="Ingresa tu usuario" required>
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" name="password" id="password" class="form-control" placeholder="Ingresa tu contraseña" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+        </form>
+
+        <p class="mt-4 text-center text-muted"><small>Biblioteca - Administración</small></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
